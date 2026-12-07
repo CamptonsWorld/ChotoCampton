@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner pack</title>
+<meta name="description" content="How brands, charities and schools can work with Notes to Strangers.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  /* The partner pack reads like a portfolio: one idea per page, big type, prints to PDF cleanly. */
+  .pk { padding: clamp(60px, 9vw, 110px) 0; border-bottom: 1px solid var(--hairline); }
+  .pk-cover { min-height: 86vh; display: grid; align-items: center; }
+  .pk-cover h1 { font-size: clamp(48px, 8vw, 104px); line-height: 1; margin-bottom: 18px; }
+  .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .pk-grid--2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) { .pk-grid, .pk-grid--2 { grid-template-columns: 1fr; } }
+  .pk-card { padding: 26px; }
+  .pk-card h3 { font-size: 21px; }
+  .pk-card p, .pk-card li { color: var(--ink-soft); font-size: 16px; }
+  .pk-card ul { padding-left: 18px; margin: 0; display: grid; gap: 6px; }
+  .tier { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .tier .price { font-size: 34px; font-variant-numeric: tabular-nums; }
+  .tier .price small { font-size: 15px; color: var(--ink-soft); }
+  .num-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+  .bar-actions { position: sticky; top: 70px; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--hairline); }
+  .bar-actions .wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; }
+  .bar-actions p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .no { border-left: 6px solid var(--red); padding: 16px 20px; background: #fff; border-radius: 0 var(--r-md) var(--r-md) 0; }
+  @media print {
+    .top, .bar-actions, .foot { display: none; }
+    .pk { break-after: page; border: 0; padding: 18mm 0; }
+    .pk-cover { min-height: auto; }
+    .rise-in { opacity: 1 !important; transform: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Notes to Strangers</a>
+    <nav class="nav" style="opacity:1;transform:none;pointer-events:auto;position:static;flex-direction:row;padding:0;border:0;background:none" aria-label="Pack">
+      <a href="index.html">Back to the site</a>
+    </nav>
+  </div>
+</header>
+
+<div class="bar-actions">
+  <div class="wrap">
+    <p>Partner pack · December 2026 · For brands, charities and schools</p>
+    <button class="btn btn--red btn--small" onclick="window.print()"><span>Save as PDF</span></button>
+  </div>
+</div>
+
+<main>
+  <section class="pk pk-cover band--yellow">
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--ink)">Partner pack</span>
+      <h1>Be part of<br>the note.</h1>
+      <p class="lede" style="color:var(--ink)">Notes to Strangers turns small, handwritten kindness into films people watch, share and act on. This pack is for organisations that want to help, and be seen helping, without spoiling the moment.</p>
+      <div class="note note--mint" style="max-width:420px;aspect-ratio:1.49;display:grid;place-items:center;padding:0 9%;margin-top:30px;transform:rotate(-2deg)">
+        <img src="img/hand-pure-love.svg" alt="You are made of pure love, handwritten" style="width:100%;justify-self:stretch">
+      </div>
+    </div>
+  </section>
+
+  <section class="pk">
+    <div class="wrap">
+      <span class="eyebrow">Reach</span>
+      <h2>Where the notes are watched.</h2>
+      <p class="lede">Choto, who leads Notes to Strangers, films strangers reading his notes. These are his public numbers today.</p>
+      <div class="num-row">
+        <div class="stat sunk"><b>321K</b><span>Instagram followers</span></div>
+        <div class="stat sunk"><b>52</b><span>posts</span></div>
+        <div class="stat sunk"><b>TikTok</b><span>@chotonotes</span></div>
+      </div>
+      <p class="hint" style="margin-top:14px">Source: instagram.com/chotonotes, 7 December 2026. Audience breakdowns available on request from the platform's own insights.</p>
+    </div>
+  </section>
+
+  <section class="pk band--paper2">
+    <div class="wrap">
+      <span class="eyebrow">Ways to work together</span>
+      <h2>Four ways in.</h2>
+      <div class="pk-grid pk-grid--2" style="margin-top:30px">
+        <div class="pk-card sunk" style="background:var(--paper)"><h3>Note Days</h3><p>Your team spends a day writing and giving notes with our creators. We film it, you share it. Good for staff and good for the street.</p></div>
+        <div class="pk-card sunk" style="background:var(--paper)"><h3>Matched giving</h3><p>Match what the public gives to Give to Strangers recipients, pound for pound, up to a limit you set. Every gift has a receipt.</p></div>
+        <div class="pk-card sunk" style="background:var(--paper)"><h3>Things, not ads</h3><p>Give products people need (coats, laptops, phone credit, food) through the Giving Marketplace. We film the hand-over, with consent.</p></div>
+        <div class="pk-card sunk" style="background:var(--paper)"><h3>Creator series</h3><p>Fund a run of videos from our kindness creators. Your name is in the credits, never inside the note.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk">
+    <div class="wrap">
+      <span class="eyebrow">Packages</span>
+      <h2>Starting points.</h2>
+      <p class="lede">Guide prices to start a conversation. Every partnership is shaped together.</p>
+      <div class="pk-grid" style="margin-top:30px">
+        <div class="tier note note--sky"><span class="sample-tag" style="align-self:flex-start">Starter</span><div class="price">£1,500 <small>per Note Day</small></div><p style="font-family:var(--font-ui);font-size:15px;margin:0">One Note Day for up to 20 people, one short film, cards and pens.</p></div>
+        <div class="tier note note--butter"><span class="sample-tag" style="align-self:flex-start">Season</span><div class="price">£7,500 <small>per quarter</small></div><p style="font-family:var(--font-ui);font-size:15px;margin:0">Two Note Days, a three-part creator series, and matched giving up to £2,500.</p></div>
+        <div class="tier note note--pink"><span class="sample-tag" style="align-self:flex-start">Founding partner</span><div class="price">Let's talk</div><p style="font-family:var(--font-ui);font-size:15px;margin:0">Back the Give to Strangers pilot or a whole division in its first year, and be named as a founding partner.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk band--paper2">
+    <div class="wrap">
+      <span class="eyebrow">What we won't do</span>
+      <h2>The rules protect you too.</h2>
+      <div class="pk-grid pk-grid--2" style="margin-top:30px">
+        <p class="no">No logos or product placement inside a note, and no scripted reactions.</p>
+        <p class="no">Nobody is filmed without saying yes. Children are never shown.</p>
+        <p class="no">No partners in gambling, tobacco, vaping, payday lending or weapons.</p>
+        <p class="no">Every pound that's meant for a person reaches that person, and we show it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk">
+    <div class="wrap">
+      <span class="eyebrow">Honestly</span>
+      <h2>Where we are today.</h2>
+      <p class="lede">Notes to Strangers is new. It is being set up as an organisation in England and doesn't take money yet. Early partners help shape it, and will be first in line when it opens.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn--blue" href="index.html#write" data-open-tab="contact"><span>Start a conversation</span></a>
+        <a class="btn btn--paper" href="https://www.instagram.com/chotonotes/" rel="noopener"><span>See the notes</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><div><p class="big-note">You are made of pure love.</p><p>Notes to Strangers partner pack.</p></div></div>
+</footer>
+<script>
+  // Presses on this page, same weight as the main site.
+  document.querySelectorAll(".btn").forEach(function (el) {
+    var t0 = 0;
+    el.addEventListener("pointerdown", function () { t0 = performance.now(); el.classList.add("is-pressed"); });
+    el.addEventListener("pointerup", function () { setTimeout(function () { el.classList.remove("is-pressed"); }, Math.max(0, 90 - (performance.now() - t0))); });
+  });
+</script>
+</body>
+</html>

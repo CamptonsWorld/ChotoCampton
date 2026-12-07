@@ -1,0 +1,89 @@
+/* Notes to Strangers — tokens
+   Every colour, radius, duration and curve lives here. Nothing raw in site.css.
+   Flat matte. Depth comes from luminance steps and 1px hairlines, never glow. */
+
+@font-face {
+  font-family: "Note Hand";
+  src: url("../fonts/schoolbell.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Arial Rounded is the house face. Nunito is the stand-in for phones
+   and Linux, where Arial Rounded isn't installed. */
+@font-face {
+  font-family: "Rounded Fallback";
+  src: url("../fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  /* type */
+  --font-ui: "Arial Rounded MT Bold", "Arial Rounded MT", "Rounded Fallback", "Segoe UI Variable", Arial, sans-serif;
+  --font-hand: "Note Hand", "Comic Sans MS", cursive;
+
+  /* surfaces */
+  --paper: #fbf6ec;
+  --paper-2: #f3ecdd;
+  --paper-3: #e9e0cd;
+  --ink: #16181d;
+  --ink-soft: #4a4d55;
+  --hairline: rgba(22, 24, 29, 0.14);
+  --hairline-strong: rgba(22, 24, 29, 0.28);
+
+  /* the splash: flat matte primaries */
+  --red: #e2392b;
+  --red-edge: #a8241a;
+  --yellow: #ffc62e;
+  --yellow-edge: #c9930c;
+  --blue: #2350d8;
+  --blue-edge: #17369a;
+  --green: #18a058;
+  --green-edge: #0f6e3c;
+
+  /* note cards, lifted from the real index cards */
+  --note-mint: #a6ecc0;
+  --note-mint-line: #7fcfa0;
+  --note-pink: #f8b9d4;
+  --note-pink-line: #e392b6;
+  --note-sky: #a9d8f5;
+  --note-sky-line: #7fb8dd;
+  --note-butter: #fbe59a;
+  --note-butter-line: #ddc46a;
+  --note-lilac: #d5c6f5;
+  --note-lilac-line: #b3a0e0;
+
+  /* shape */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+
+  /* depth, matte: an edge under raised things, a dip into sunken things */
+  --rise: 5px;
+  --sunk: inset 0 3px 0 rgba(22, 24, 29, 0.07), inset 0 0 0 1px var(--hairline);
+  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --note-drop: 0 2px 0 rgba(22, 24, 29, 0.08);
+
+  /* motion */
+  --ease-open: cubic-bezier(0.2, 0.9, 0.25, 1.12);
+  --ease-close: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --t-small: 260ms;
+  --t-panel: 360ms;
+  --t-close: 200ms;
+  --t-press-in: 70ms;
+  --t-press-out: 320ms;
+
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1160px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-small: 1ms;
+    --t-panel: 1ms;
+    --t-close: 1ms;
+    --t-press-out: 1ms;
+  }
+}

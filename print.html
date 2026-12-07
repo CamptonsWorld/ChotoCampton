@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable note cards</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-ui); }
+  .bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 18px var(--gutter); border-bottom: 1px solid var(--hairline); }
+  .bar p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .bar a { color: var(--ink); }
+  button { font: inherit; border: 0; border-radius: 999px; padding: 12px 22px; background: var(--red); color: #fff; cursor: pointer; box-shadow: 0 4px 0 var(--red-edge); }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-edge); }
+  .sheet { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10mm; padding: 10mm; max-width: 210mm; margin: 20px auto; background: #fff; box-shadow: inset 0 0 0 1px var(--hairline); }
+  .card {
+    aspect-ratio: 5 / 3;
+    border: 1px dashed #b9b2a3;
+    background: var(--c);
+    background-image: linear-gradient(to bottom, transparent 0 18%, #e98a9a 18% calc(18% + 1px), transparent 0),
+      repeating-linear-gradient(to bottom, transparent 0 8mm, var(--l) 8mm calc(8mm + 1px));
+  }
+  .card:nth-child(5n+1) { --c: var(--note-mint); --l: var(--note-mint-line); }
+  .card:nth-child(5n+2) { --c: var(--note-pink); --l: var(--note-pink-line); }
+  .card:nth-child(5n+3) { --c: var(--note-sky); --l: var(--note-sky-line); }
+  .card:nth-child(5n+4) { --c: var(--note-butter); --l: var(--note-butter-line); }
+  .card:nth-child(5n+5) { --c: var(--note-lilac); --l: var(--note-lilac-line); }
+  .plain .card { --c: #fff !important; --l: #d9d3c5 !important; }
+  @media print {
+    .bar { display: none; }
+    .sheet { margin: 0; box-shadow: none; padding: 8mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <p><a href="index.html">Notes to Strangers</a> · Ten cards per A4 page. Print, cut on the dashed lines, write, leave.</p>
+    <div style="display:flex;gap:10px;align-items:center">
+      <label style="font-size:15px"><input type="checkbox" id="ink"> Save colour ink</label>
+      <button onclick="window.print()">Print</button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet">
+    <div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div>
+    <div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div>
+  </div>
+  <script>
+    document.getElementById("ink").addEventListener("change", function (e) {
+      document.getElementById("sheet").classList.toggle("plain", e.target.checked);
+    });
+  </script>
+</body>
+</html>
