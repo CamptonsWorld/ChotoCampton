@@ -152,21 +152,18 @@
       if (!en.isIntersecting) return;
       var box = en.target, id = box.dataset.reel;
       var f = document.createElement("iframe");
-      f.src = "https://www.instagram.com/reel/" + id + "/embed/captioned/";
+      f.src = "https://www.instagram.com/reel/" + id + "/embed/";
       f.title = "Instagram reel from @chotonotes";
-      f.loading = "lazy";
-      f.allow = "encrypted-media; picture-in-picture";
+      f.scrolling = "no";
+      f.allow = "autoplay; encrypted-media; picture-in-picture";
       f.setAttribute("allowfullscreen", "");
+      // fade in once Instagram has drawn, so the white card never flashes
+      f.addEventListener("load", function () { setTimeout(function () { f.classList.add("is-loaded"); }, 400); });
       box.appendChild(f);
       reelObs.unobserve(box);
     });
   }, { rootMargin: "400px 0px" });
   $$("[data-reel]").forEach(function (el) {
-    var link = document.createElement("a");
-    link.href = "https://www.instagram.com/reel/" + el.dataset.reel + "/";
-    link.textContent = "Watch on Instagram";
-    link.style.cssText = "position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-soft);font-size:15px";
-    el.appendChild(link);
     reelObs.observe(el);
   });
 

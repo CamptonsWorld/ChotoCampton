@@ -363,23 +363,62 @@ section > .wrap { position: relative; z-index: 1; }
 
 /* ---------- Videos ---------- */
 
-.reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
-.reel { padding: 12px; }
+.reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
+
+/* A reel sits in a sunken tray. Instagram's own header and footer are cropped
+   away: the embed is a 54px header, then media at 4:5, then chrome we don't want.
+   The iframe is shifted up by the header and the frame clips at 4:5. */
+.reel {
+  padding: 10px;
+  border-radius: calc(var(--r-lg) + 4px);
+  background: var(--paper-2);
+  box-shadow: var(--sunk);
+}
 .reel-frame {
   position: relative;
-  border-radius: var(--r-md);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-lg);
   overflow: hidden;
-  background: #fff;
-  height: 560px;
-  box-shadow: inset 0 0 0 1px var(--hairline);
+  background: var(--ink);
+  isolation: isolate;
 }
-.reel-frame iframe { width: 100%; height: 100%; border: 0; }
-.reel-cap { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 6px 2px; font-size: 15px; }
+.reel-frame::before {
+  /* play mark shown until the video arrives */
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 0; height: 0;
+  margin: -18px 0 0 -12px;
+  border-style: solid;
+  border-width: 18px 0 18px 30px;
+  border-color: transparent transparent transparent rgba(251, 246, 236, 0.85);
+  z-index: 0;
+}
+.reel-frame::after {
+  /* the sunken rim, drawn over the video */
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 4px 0 rgba(22, 24, 29, 0.28), inset 0 0 0 1px rgba(22, 24, 29, 0.25);
+  pointer-events: none;
+  z-index: 2;
+}
+.reel-frame iframe {
+  position: absolute;
+  z-index: 1;
+  left: -2px;
+  top: -54px;
+  width: calc(100% + 4px);
+  height: calc(100% + 54px + 420px);
+  border: 0;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.reel-frame iframe.is-loaded { opacity: 1; }
+.reel-cap { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 10px 4px; font-size: 15px; }
 .reel-cap a { font-size: 14px; color: var(--ink-soft); }
 
-.feature-reel { display: grid; grid-template-columns: 360px 1fr; gap: clamp(24px, 4vw, 60px); align-items: center; }
+.feature-reel { display: grid; grid-template-columns: minmax(300px, 460px) 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
 @media (max-width: 860px) { .feature-reel { grid-template-columns: 1fr; } }
-.feature-reel .reel-frame { height: 640px; }
 
 /* ---------- Choto ---------- */
 
